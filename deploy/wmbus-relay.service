@@ -1,0 +1,25 @@
+[Unit]
+Description=wmbus-relay: send the radio bursts from the dongle to wmbus-bridge
+Documentation=https://github.com/gunnaringe/wmbus-bridge/blob/main/docs/install.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Optional settings (gain, ppm, listen address): WMBUS_RELAY_ARGS in this file.
+EnvironmentFile=-/etc/default/wmbus-relay
+ExecStart=/usr/local/bin/wmbus-relay $WMBUS_RELAY_ARGS
+DynamicUser=yes
+# The rtl-sdr package's udev rule gives plugdev access to the dongle.
+SupplementaryGroups=plugdev
+DeviceAllow=char-usb_device rw
+# The relay restarts rtl_sdr itself; come back if the relay itself dies.
+Restart=always
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

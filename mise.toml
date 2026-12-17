@@ -1,0 +1,10 @@
+# Tools in exact versions; CI uses the same.
+#   mise install      go and prek
+#   prek install      the checks of prek.toml on commit, commit message and push (once per clone)
+[tools]
+go = "1.27.5"
+prek = "0.5.11"
+
+[tasks.check]
+description = "Everything CI checks: prek on the whole tree (incl. key scan), vet, tests"
+run = ["prek run --all-files --quiet", "go vet ./...", "go test ./..."]

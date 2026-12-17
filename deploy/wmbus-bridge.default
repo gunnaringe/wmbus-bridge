@@ -1,0 +1,11 @@
+# /etc/default/wmbus-bridge: arguments for wmbus-bridge.service.
+# All flags: wmbus-bridge -help. The key is not here: /etc/wmbus-bridge/key.
+
+# Dongle on this machine (needs the rtl-sdr package):
+#WMBUS_BRIDGE_ARGS="-meter-id 12345678 -source rtl_sdr -mqtt tcp://mqtt.lan:1883"
+
+# Dongle on another machine running wmbus-relay.service (only bursts, ~0.1 Mbit/s):
+WMBUS_BRIDGE_ARGS="-meter-id 12345678 -source relay://radio.lan:1235 -mqtt tcp://mqtt.lan:1883"
+
+# Dongle on another machine running rtl-tcp.service (full stream, 26 Mbit/s):
+#WMBUS_BRIDGE_ARGS="-meter-id 12345678 -source rtl_tcp://radio.lan:1234 -mqtt tcp://mqtt.lan:1883"

@@ -1,0 +1,38 @@
+# Git hooks and CI checks, run by prek (`mise install` provides it):
+#   prek install              on every commit, commit message and push (once per clone)
+#   prek run --all-files      check the whole tree (CI does this)
+#
+# The key check (tools/checksecrets) refuses AES-key-shaped strings that are
+# not known public test keys, in files and in commit messages, and radio
+# recordings. On a machine that holds real keys, list their files in
+# .secret-key-files (gitignored) to also catch them in any formatting.
+
+default_install_hook_types = ["pre-commit", "commit-msg", "pre-push"]
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "check-yaml" },
+  { id = "check-toml" },
+  { id = "check-json" },
+  { id = "check-merge-conflict" },
+  { id = "check-added-large-files" },
+  { id = "detect-private-key" },
+  { id = "end-of-file-fixer", exclude = '^internal/demod/testdata/' },
+  { id = "trailing-whitespace", exclude = '^internal/demod/testdata/' },
+  { id = "mixed-line-ending", exclude = '^internal/demod/testdata/' },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "no-keys", name = "no encryption keys or radio recordings", language = "system",
+    entry = "go run ./tools/checksecrets", stages = ["pre-commit", "commit-msg"] },
+  { id = "gofmt", name = "gofmt", language = "system", types = ["go"], pass_filenames = false,
+    entry = "sh -c 'out=$(gofmt -l .); [ -z \"$out\" ] || { echo \"$out\"; exit 1; }'" },
+  { id = "go-vet", name = "go vet", language = "system", types = ["go"], pass_filenames = false,
+    entry = "go vet ./..." },
+  { id = "go-test", name = "go test", language = "system", pass_filenames = false, always_run = true,
+    stages = ["pre-push"], entry = "go test ./..." },
+]

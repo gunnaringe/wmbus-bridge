@@ -1,0 +1,13 @@
+# Keys never go in git.
+*.key
+keys/
+# Radio recordings (IQ samples, raw dumps).
+*.iq
+*.bin
+/dist/
+*.cu8
+# ...except the public rtl-wmbus sample used by the demodulator test.
+!internal/demod/testdata/rtl-wmbus-samples2.cu8
+
+# Paths of files holding real meter keys, for the key check (never committed)
+.secret-key-files

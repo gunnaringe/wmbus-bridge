@@ -1,0 +1,25 @@
+wmbus-bridge
+Copyright 2026 Gunnar Inge
+
+This product includes software from:
+
+- rtl-wmbus by Xael South (https://github.com/xaelsouth/rtl-wmbus), BSD 2-Clause:
+  internal/demod is a Go port of its T1/C1 demodulator and packet decoder, and
+  internal/demod/testdata/rtl-wmbus-samples2.cu8 is its samples/samples2.bin.
+
+    Copyright (c) 2021 <xael.south@yandex.com>
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions are met:
+    1. Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+    2. Redistributions in binary form must reproduce the above copyright notice,
+       this list of conditions and the following disclaimer in the documentation
+       and/or other materials provided with the distribution.
+    THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND ANY
+    EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED.
+
+The radio is driven by the rtl-sdr tools (osmocom librtlsdr, GPL-2.0), run as
+separate programs (rtl_sdr, rtl_tcp); none of their code is included.
+
+Test vectors in internal/meter are published wmbusmeters examples (data only,
+with their public test keys); no wmbusmeters code is included.

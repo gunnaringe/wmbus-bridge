@@ -1,0 +1,6 @@
+.git
+*.cu8
+*.iq
+*.bin
+!internal/demod/testdata/*.cu8
+.secret-key-files

@@ -1,0 +1,24 @@
+[Unit]
+Description=rtl_tcp: RTL-SDR dongle on the network for wmbus-bridge
+Documentation=https://github.com/gunnaringe/wmbus-bridge/blob/main/docs/install.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# wmbus-bridge sets frequency, sample rate and gain when it connects; these
+# are only the starting values. rtl_tcp has no authentication: anyone who can
+# reach the port can read the radio, so keep it on the LAN (see docs).
+ExecStart=/usr/bin/rtl_tcp -a 0.0.0.0 -p 1234 -f 868950000 -s 1600000
+DynamicUser=yes
+SupplementaryGroups=plugdev
+DeviceAllow=char-usb_device rw
+Restart=always
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

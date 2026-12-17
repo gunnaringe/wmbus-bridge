@@ -1,0 +1,30 @@
+[Unit]
+Description=wmbus-bridge: water meter over wireless M-Bus to MQTT and Prometheus
+Documentation=https://github.com/gunnaringe/wmbus-bridge/blob/main/docs/install.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Settings (meter id, radio source, MQTT broker, ...) are in this file.
+EnvironmentFile=/etc/default/wmbus-bridge
+# The key file stays root-only (0400); systemd hands it to the service as a
+# credential, readable only by this service.
+LoadCredential=key:/etc/wmbus-bridge/key
+ExecStart=/usr/local/bin/wmbus-bridge -key-file ${CREDENTIALS_DIRECTORY}/key -state-dir /var/lib/wmbus-bridge $WMBUS_BRIDGE_ARGS
+DynamicUser=yes
+# For a local dongle: the rtl-sdr package's udev rule gives plugdev access.
+SupplementaryGroups=plugdev
+DeviceAllow=char-usb_device rw
+StateDirectory=wmbus-bridge
+# The bridge restarts the radio itself; it exits when the meter has been
+# silent for -stale (default 15 min). Come back either way.
+Restart=always
+RestartSec=10
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
